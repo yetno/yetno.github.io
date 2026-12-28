@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Core Brand & Arcade Tokens */
+  --color-accent: #60B4E6;
+  --color-horizon: #184E73;
+  --color-nav-bar: #123D59;
+  --color-arcade-frame: #2B88B8;
+  --color-spidey-red: #D63838;
+  --color-success: #4D9E8F;
+  --color-warning: #E99681;
+
+  /* Dark Surface & Ink Tokens (Primary Theme) */
+  --color-dark-primary: #84CFFF;
+  --color-dark-on-primary: #00344C;
+  --color-dark-primary-container: #4299CA;
+  --color-dark-on-primary-container: #001927;
+  --color-dark-secondary: #FFB3AD;
+  --color-dark-on-secondary: #68000A;
+  --color-dark-secondary-container: #970013;
+  --color-dark-on-secondary-container: #FF9E97;
+  --color-dark-tertiary: #78D2F8;
+  --color-dark-on-tertiary: #003546;
+  --color-dark-tertiary-container: #3A9BBF;
+  --color-dark-on-tertiary-container: #001A24;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #101419;
+  --color-dark-on-background: #DFE2EB;
+  --color-dark-surface: #101419;
+  --color-dark-surface-dim: #101419;
+  --color-dark-surface-bright: #353940;
+  --color-dark-surface-container-lowest: #0A0E14;
+  --color-dark-surface-container-low: #181C22;
+  --color-dark-surface-container: #1C2026;
+  --color-dark-surface-container-high: #262A30;
+  --color-dark-surface-container-highest: #31353B;
+  --color-dark-on-surface: #DFE2EB;
+  --color-dark-surface-variant: #3F484F;
+  --color-dark-on-surface-variant: #BFC8D0;
+  --color-dark-outline: #899299;
+  --color-dark-outline-variant: #3F484F;
+  --color-dark-inverse-surface: #DFE2EB;
+  --color-dark-inverse-on-surface: #2D3137;
+  --color-dark-inverse-primary: #00658E;
+
+  /* Light Palette Tokens (Reserved) */
+  --color-light-primary: #00628B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-background: #F8F9FF;
+  --color-light-on-surface: #181C22;
+
+  /* Typography */
+  --font-display: var(--font-silkscreen), "Silkscreen", monospace;
+  --font-headline: var(--font-silkscreen), "Silkscreen", monospace;
+  --font-title: var(--font-space-mono), "Space Mono", monospace;
+  --font-body: var(--font-space-mono), "Space Mono", monospace;
+  --font-label: var(--font-space-mono), "Space Mono", monospace;
+
+  /* Spacing Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Type Scale */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: 4px;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: 2px;
+
+  --text-display-md: 32px;
+  --text-display-md--line-height: 40px;
+  --text-display-md--letter-spacing: 2px;
+
+  --text-display-md-mobile: 24px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: 1px;
+
+  --text-headline-lg: 22px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: 1px;
+
+  --text-headline-md: 16px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--letter-spacing: 1px;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.15px;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 26px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.4px;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.5px;
+
+  /* Border Radii */
+  --radius-sm: 2px;
+  --radius-DEFAULT: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.16) 2px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
+
+/* Smooth crisp focus ring */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-on-surface);
+    font-family: var(--font-body);
+  }
+}

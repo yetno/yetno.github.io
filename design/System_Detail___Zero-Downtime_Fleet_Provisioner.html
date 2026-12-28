@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Downtime Fleet Provisioner — Suyitno</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97ba9e43831045db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#60B4E6',
+        'horizon': '#184E73',
+        'nav-bar': '#123D59',
+        'arcade-frame': '#2B88B8',
+        'spidey-red': '#D63838',
+        'success': '#4D9E8F',
+        'warning': '#E99681',
+        'light-primary': '#00628B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#167CAC',
+        'light-on-primary-container': '#FCFCFF',
+        'light-secondary': '#B72025',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE5551',
+        'light-on-secondary-container': '#5C0007',
+        'light-tertiary': '#006480',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007EA2',
+        'light-on-tertiary-container': '#FBFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#181C22',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FC',
+        'light-surface-container': '#EBEEF6',
+        'light-surface-container-high': '#E5E8F0',
+        'light-surface-container-highest': '#DFE2EB',
+        'light-on-surface': '#181C22',
+        'light-surface-variant': '#DBE3EC',
+        'light-on-surface-variant': '#3F484F',
+        'light-outline': '#707880',
+        'light-outline-variant': '#BFC8D0',
+        'light-inverse-surface': '#2D3137',
+        'light-inverse-on-surface': '#EEF1F9',
+        'light-inverse-primary': '#84CFFF',
+        'dark-primary': '#84CFFF',
+        'dark-on-primary': '#00344C',
+        'dark-primary-container': '#4299CA',
+        'dark-on-primary-container': '#001927',
+        'dark-secondary': '#FFB3AD',
+        'dark-on-secondary': '#68000A',
+        'dark-secondary-container': '#970013',
+        'dark-on-secondary-container': '#FF9E97',
+        'dark-tertiary': '#78D2F8',
+        'dark-on-tertiary': '#003546',
+        'dark-tertiary-container': '#3A9BBF',
+        'dark-on-tertiary-container': '#001A24',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101419',
+        'dark-on-background': '#DFE2EB',
+        'dark-surface': '#101419',
+        'dark-surface-dim': '#101419',
+        'dark-surface-bright': '#353940',
+        'dark-surface-container-lowest': '#0A0E14',
+        'dark-surface-container-low': '#181C22',
+        'dark-surface-container': '#1C2026',
+        'dark-surface-container-high': '#262A30',
+        'dark-surface-container-highest': '#31353B',
+        'dark-on-surface': '#DFE2EB',
+        'dark-surface-variant': '#3F484F',
+        'dark-on-surface-variant': '#BFC8D0',
+        'dark-outline': '#899299',
+        'dark-outline-variant': '#3F484F',
+        'dark-inverse-surface': '#DFE2EB',
+        'dark-inverse-on-surface': '#2D3137',
+        'dark-inverse-primary': '#00658E',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Silkscreen"', 'sans-serif'],
+        'headline': ['"Silkscreen"', 'sans-serif'],
+        'title': ['"Space Mono"', 'sans-serif'],
+        'body': ['"Space Mono"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '2px', fontWeight: '700' }],
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '2px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '1px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .crt-scanlines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.16) 2px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden bg-dark-surface-container crt-scanlines border-4 border-arcade-frame">
+
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="relative z-20 bg-nav-bar border-b-2 border-arcade-frame">
+      <nav aria-label="Primary" class="max-w-5xl mx-auto px-page-margin">
+        <ul class="flex flex-wrap items-center justify-center gap-x-gutter-md gap-y-0 sm:gap-gutter-xl">
+          <li>
+            <a href="../home/SuyitnoPortfolio.html" class="inline-block py-gutter-md font-label text-label-lg text-dark-on-surface-variant border-b-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="../systems/Systems.html" aria-current="page" class="inline-block py-gutter-md font-label text-label-lg text-dark-primary border-b-2 border-spidey-red transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Systems</span>
+            </a>
+          </li>
+          <li>
+            <a href="../analytics/Analytics.html" class="inline-block py-gutter-md font-label text-label-lg text-dark-on-surface-variant border-b-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="../about/About.html" class="inline-block py-gutter-md font-label text-label-lg text-dark-on-surface-variant border-b-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="../resume/Resume.html" class="inline-block py-gutter-md font-label text-label-lg text-dark-on-surface-variant border-b-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Resume</span>
+            </a>
+          </li>
+          <li>
+            <a href="../contact/Contact.html" class="inline-block py-gutter-md font-label text-label-lg text-dark-on-surface-variant border-b-2 border-transparent hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Contact Me</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Arcade Horizon Arc & Spider-Web Background -->
+    <div class="relative flex-1 flex flex-col">
+      <!-- Curved Horizon Layer -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-64 sm:h-72 overflow-hidden z-0">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" class="w-full h-full">
+          <path d="M0,0 L1440,0 L1440,190 Q720,305 0,190 Z" class="fill-horizon"></path>
+          <path d="M0,190 Q720,305 1440,190" fill="none" stroke-width="3" class="stroke-spidey-red/80"></path>
+        </svg>
+      </div>
+
+      <!-- Spider-Man Web Motif Backdrop -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-45">
+          <g class="stroke-dark-outline-variant" stroke-width="1.25" fill="none">
+            <line x1="0" y1="180" x2="420" y2="180"></line>
+            <line x1="0" y1="180" x2="400" y2="320"></line>
+            <line x1="0" y1="180" x2="320" y2="450"></line>
+            <line x1="0" y1="180" x2="190" y2="540"></line>
+            <line x1="0" y1="180" x2="0" y2="580"></line>
+            <path d="M 110,180 Q 95,215 103,220 Q 80,250 78,255 Q 48,275 45,278 Q 20,288 0,290"></path>
+            <path d="M 215,180 Q 190,235 205,252 Q 160,300 162,318 Q 105,350 96,365 Q 45,380 0,390"></path>
+            <path d="M 325,180 Q 290,260 308,286 Q 240,355 245,382 Q 160,425 145,448 Q 70,468 0,485"></path>
+          </g>
+          <g class="stroke-dark-outline-variant" stroke-width="1.25" fill="none">
+            <line x1="1440" y1="180" x2="1020" y2="180"></line>
+            <line x1="1440" y1="180" x2="1040" y2="320"></line>
+            <line x1="1440" y1="180" x2="1120" y2="450"></line>
+            <line x1="1440" y1="180" x2="1250" y2="540"></line>
+            <line x1="1440" y1="180" x2="1440" y2="580"></line>
+            <path d="M 1330,180 Q 1345,215 1337,220 Q 1360,250 1362,255 Q 1392,275 1395,278 Q 1420,288 1440,290"></path>
+            <path d="M 1225,180 Q 1250,235 1235,252 Q 1280,300 1278,318 Q 1335,350 1344,365 Q 1395,380 1440,390"></path>
+            <path d="M 1115,180 Q 1150,260 1132,286 Q 1200,355 1195,382 Q 1280,425 1295,448 Q 1370,468 1440,485"></path>
+          </g>
+          <g class="stroke-dark-outline-variant" stroke-width="1.25" fill="none">
+            <line x1="1440" y1="900" x2="1160" y2="900"></line>
+            <line x1="1440" y1="900" x2="1190" y2="780"></line>
+            <line x1="1440" y1="900" x2="1280" y2="680"></line>
+            <line x1="1440" y1="900" x2="1440" y2="630"></line>
+            <path d="M 1340,900 Q 1350,860 1344,854 Q 1368,822 1376,818 Q 1408,798 1440,795"></path>
+            <path d="M 1240,900 Q 1258,835 1246,818 Q 1295,765 1312,756 Q 1375,720 1440,712"></path>
+          </g>
+          <circle cx="205" cy="252" r="3" class="fill-spidey-red"></circle>
+          <circle cx="1235" cy="252" r="3" class="fill-spidey-red"></circle>
+          <circle cx="1312" cy="756" r="3" class="fill-spidey-red"></circle>
+        </svg>
+      </div>
+
+      <!-- Main Detail Content -->
+      <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-page-margin pt-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+        <!-- Contextual Back Link -->
+        <div>
+          <a href="../home/SuyitnoPortfolio.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:text-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Systems</span>
+          </a>
+        </div>
+
+        <!-- Entity Header -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-spidey-red/70 bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-lg text-dark-secondary" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-sm">Web Management Dashboard</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-primary tabular-nums">
+              13-Role Access Control
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">SIG | CSR – Pabrik Tuban Management System</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">Web management dashboard featuring 3 core menus and 31 submenus, manual SHA-256 email authentication, 13-role access control, multi-stage approval workflows, and dark/light mode support.</p>
+        </section>
+
+        <!-- Key Attributes Grid -->
+        <section aria-label="Key system attributes" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md p-gutter-lg rounded border border-arcade-frame/60 border-t-2 border-t-spidey-red bg-dark-surface-container-low">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">Core Menus</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">3 Menus</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">Submenus</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-secondary tabular-nums">31 Modules</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">Access Control</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">13 Roles</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">Primary Stack</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-secondary">Apps Script</span>
+          </div>
+        </section>
+
+        <!-- Key Actions Row -->
+        <section aria-label="Key actions" class="flex flex-wrap items-center gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-telemetry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-spidey-red border border-spidey-red text-white font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">architecture</span>
+            <span data-design-text-token="label-lg">Inspect Architecture</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-playbook" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high border border-arcade-frame text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg">View Approval Flow</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-copy-link" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-arcade-frame/70 bg-dark-surface-container-high text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">link</span>
+            <span id="copy-link-label" data-design-text-token="label-lg">Copy Case Study Link</span>
+          </button>
+        </section>
+
+        <!-- Interactive Architecture / Approval Flow Output Preview -->
+        <section id="telemetry-panel" class="p-gutter-lg rounded border border-arcade-frame/60 border-l-4 border-l-spidey-red bg-dark-surface-container-lowest flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-arcade-frame/40 pb-gutter-sm">
+            <span id="preview-title" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-secondary uppercase">System Architecture Specs</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-primary tabular-nums">GAS · Sheets · Drive</span>
+          </div>
+          <div id="preview-telemetry-content" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Auth Security</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">Email + SHA-256</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Storage Layer</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-primary tabular-nums">Sheets + Drive</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">UI Theme</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums">Dark / Light</span>
+            </div>
+          </div>
+          <div id="preview-runbook-content" hidden class="flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              1. Authenticate user session via manual email login and SHA-256 hashed credentials.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              2. Resolve user permissions across 13 distinct roles to render authorized menus and 31 submenus.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              3. Route CSR submissions through multi-stage approval workflows backed by Google Sheets &amp; Drive.
+            </p>
+          </div>
+        </section>
+
+        <!-- Architecture & Outcome Narrative -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pt-gutter-sm">
+          <div class="flex flex-col gap-gutter-sm border-l-2 border-spidey-red pl-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary">Scope &amp; Requirements</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Needed a centralized CSR management portal without external server hosting, supporting strict 13-role permissions and multi-level document approvals.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm border-l-2 border-arcade-frame pl-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-primary">Delivered Solution</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Built a full web app on Google Apps Script, Sheets, Drive, JavaScript, and HTML/CSS with 31 structured submenus and dark/light theme switching.
+            </p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btnTelemetry = document.getElementById('btn-telemetry');
+      const btnPlaybook = document.getElementById('btn-playbook');
+      const btnCopyLink = document.getElementById('btn-copy-link');
+      const copyLinkLabel = document.getElementById('copy-link-label');
+      const previewTitle = document.getElementById('preview-title');
+      const telemetryContent = document.getElementById('preview-telemetry-content');
+      const runbookContent = document.getElementById('preview-runbook-content');
+
+      btnTelemetry.addEventListener('click', () => {
+        previewTitle.textContent = 'System Architecture Specs';
+        telemetryContent.removeAttribute('hidden');
+        runbookContent.setAttribute('hidden', '');
+      });
+
+      btnPlaybook.addEventListener('click', () => {
+        previewTitle.textContent = '13-Role Approval Workflow';
+        runbookContent.removeAttribute('hidden');
+        telemetryContent.setAttribute('hidden', '');
+      });
+
+      btnCopyLink.addEventListener('click', () => {
+        copyLinkLabel.textContent = 'Link Copied';
+        setTimeout(() => {
+          copyLinkLabel.textContent = 'Copy Case Study Link';
+        }, 1800);
+      });
+    })();
+  </script>
+
+
+</body></html>
