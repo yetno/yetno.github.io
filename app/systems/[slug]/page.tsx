@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = SYSTEM_PROJECTS.find((p) => p.slug === slug);
   if (!project) {
-    return { title: 'System Not Found — Suyitno' };
+    return { title: 'Project Not Found — Suyitno' };
   }
   return {
     title: `${project.title} — Suyitno`,

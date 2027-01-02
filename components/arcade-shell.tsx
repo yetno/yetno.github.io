@@ -6,11 +6,11 @@ import { MotionConfig, motion } from 'motion/react';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
-  { href: '/systems', label: 'Systems' },
-  { href: '/analytics', label: 'Analytics' },
+  { href: '/systems', label: 'Projects' },
+  { href: '/analytics', label: 'Lab' },
   { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
-  { href: '/contact', label: 'Contact Me' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export function ArcadeShell({ children }: { children: React.ReactNode }) {

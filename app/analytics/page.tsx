@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { ANALYTICS_METRICS, ANALYTICS_PROJECTS } from '@/lib/portfolio-data';
+import { HARDWARE_AND_LAB } from '@/lib/portfolio-data';
+import { NetworkDiagnostics } from '@/components/network-diagnostics';
 
 export const metadata: Metadata = {
-  title: 'Analytics — Suyitno',
+  title: 'Learning & Lab — Suyitno',
   description:
-    'Turning operational logistics data, Football Manager match exports, and web scraping pipelines into actionable insights.',
+    'Live visitor latency and network speed check, personal lab hardware, and Linux focus areas.',
 };
 
 export default function AnalyticsPage() {
@@ -15,72 +14,50 @@ export default function AnalyticsPage() {
       {/* Page Header */}
       <section className="flex flex-col gap-gutter-md">
         <h1 className="font-display font-bold text-display-md-mobile md:text-display-md uppercase text-dark-on-surface tracking-widest text-balance">
-          Analytics
+          Learning &amp; Lab
         </h1>
         <p className="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
-          Turning operational logistics data, Football Manager match exports,
-          and web scraping pipelines into actionable insights.
+          Quick latency and network speed check for your connection to this
+          site, alongside my personal lab hardware and focus areas.
         </p>
       </section>
 
-      {/* Key Metrics Strip */}
-      <section
-        aria-label="Observability highlights"
-        className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md"
-      >
-        {ANALYTICS_METRICS.map((metric) => (
-          <div
-            key={metric.label}
-            className="p-gutter-lg rounded-md border border-arcade-frame/60 border-t-2 border-t-spidey-red bg-dark-surface-container-low flex flex-col gap-gutter-xs"
-          >
-            <span className="font-body text-label-sm text-dark-on-surface-variant uppercase">
-              {metric.label}
-            </span>
-            <span
-              className={`font-display font-bold text-display-md-mobile tabular-nums ${
-                metric.tone === 'secondary'
-                  ? 'text-dark-secondary'
-                  : 'text-dark-primary'
-              }`}
-            >
-              {metric.value}
-            </span>
-            <span className="font-body text-body-md text-dark-on-surface-variant">
-              {metric.sublabel}
-            </span>
-          </div>
-        ))}
-      </section>
+      {/* Live Visitor Latency & Network Speed Strip */}
+      <NetworkDiagnostics />
 
-      {/* Analytics Projects List */}
-      <section aria-label="Analytics projects" className="flex flex-col gap-gutter-md">
-        {ANALYTICS_PROJECTS.map((project) => (
-          <article
-            key={project.title}
-            className="p-gutter-lg rounded-md border border-arcade-frame/60 border-l-4 border-l-spidey-red bg-dark-surface-container-low hover:border-dark-primary transition-colors duration-150 ease-out flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
-          >
-            <div className="flex flex-col gap-gutter-xs max-w-2xl">
-              <div className="flex items-center gap-gutter-sm">
-                <span className="font-body text-label-sm text-dark-secondary uppercase">
-                  {project.stack}
-                </span>
-              </div>
-              <h2 className="font-headline font-bold text-headline-md text-dark-on-surface">
-                {project.title}
-              </h2>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-                {project.description}
-              </p>
-            </div>
-            <Link
-              href={project.href}
-              className="inline-flex items-center gap-gutter-xs font-label font-bold text-label-lg text-dark-primary hover:text-dark-secondary whitespace-nowrap shrink-0 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm"
-            >
-              <span>{project.cta}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </article>
-        ))}
+      {/* Hardware & Personal Lab */}
+      <section
+        aria-label="Personal hardware and lab focus"
+        className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"
+      >
+        <div className="p-gutter-lg rounded-md border border-arcade-frame/60 border-t-2 border-t-spidey-red bg-dark-surface-container-low flex flex-col gap-gutter-sm">
+          <h2 className="font-headline font-bold text-headline-md text-dark-secondary uppercase">
+            Personal Hardware
+          </h2>
+          <p className="font-title font-bold text-title-md text-dark-on-surface">
+            {HARDWARE_AND_LAB.device}
+          </p>
+          <ul className="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant tabular-nums">
+            <li>CPU: {HARDWARE_AND_LAB.cpu}</li>
+            <li>RAM: {HARDWARE_AND_LAB.ram}</li>
+            <li>Storage: {HARDWARE_AND_LAB.storage}</li>
+            <li>GPU: {HARDWARE_AND_LAB.graphics.join(' · ')}</li>
+          </ul>
+          <p className="font-body text-label-sm text-dark-on-surface-variant/80 pt-gutter-xs">
+            {HARDWARE_AND_LAB.note}
+          </p>
+        </div>
+
+        <div className="p-gutter-lg rounded-md border border-arcade-frame/60 border-t-2 border-t-arcade-frame bg-dark-surface-container-low flex flex-col gap-gutter-sm">
+          <h2 className="font-headline font-bold text-headline-md text-dark-primary uppercase">
+            Lab Focus
+          </h2>
+          <ul className="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+            {HARDWARE_AND_LAB.labFocus.map((item) => (
+              <li key={item}>— {item}</li>
+            ))}
+          </ul>
+        </div>
       </section>
     </main>
   );

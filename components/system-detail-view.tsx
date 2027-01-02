@@ -8,19 +8,18 @@ import {
   DraftingCompass,
   LayoutDashboard,
   Link2,
-  ShieldCheck,
+  ListChecks,
 } from 'lucide-react';
 import type { SystemProject } from '@/lib/portfolio-data';
 
-type DetailTab = 'architecture' | 'workflow';
+type DetailTab = 'overview' | 'roadmap';
 
 export function SystemDetailView({ project }: { project: SystemProject }) {
-  const [activeTab, setActiveTab] = useState<DetailTab>('architecture');
+  const [activeTab, setActiveTab] = useState<DetailTab>('overview');
   const [copied, setCopied] = useState(false);
 
   const handleCopyLink = () => {
-    const url =
-      typeof window !== 'undefined' ? window.location.href : '';
+    const url = typeof window !== 'undefined' ? window.location.href : '';
     if (url && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
@@ -37,7 +36,7 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
           className="inline-flex items-center gap-gutter-xs font-label font-bold text-label-lg text-dark-primary hover:text-accent transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Back to Systems</span>
+          <span>Back to Projects</span>
         </Link>
       </div>
 
@@ -49,10 +48,10 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
               className="w-3.5 h-3.5 text-dark-secondary shrink-0"
               aria-hidden="true"
             />
-            <span>{project.detailPillLabel}</span>
+            <span>{project.detailBadgeLabel}</span>
           </span>
-          <span className="font-body text-label-sm text-dark-primary tabular-nums">
-            {project.detailHighlight}
+          <span className="font-body text-label-sm text-dark-primary">
+            {project.status}
           </span>
         </div>
 
@@ -67,7 +66,7 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
 
       {/* Key Attributes Grid */}
       <section
-        aria-label="Key system attributes"
+        aria-label="Project attributes"
         className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md p-gutter-lg rounded border border-arcade-frame/60 border-t-2 border-t-spidey-red bg-dark-surface-container-low"
       >
         {project.attributes.map((attr) => (
@@ -90,15 +89,15 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
 
       {/* Key Actions Row */}
       <section
-        aria-label="Key actions"
+        aria-label="Project actions"
         className="flex flex-wrap items-center gap-gutter-md"
       >
         <button
           type="button"
-          aria-pressed={activeTab === 'architecture'}
-          onClick={() => setActiveTab('architecture')}
+          aria-pressed={activeTab === 'overview'}
+          onClick={() => setActiveTab('overview')}
           className={`inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border font-label font-bold text-label-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary ${
-            activeTab === 'architecture'
+            activeTab === 'overview'
               ? 'bg-spidey-red border-spidey-red text-white hover:bg-dark-secondary-container'
               : 'bg-dark-surface-container-high border-arcade-frame text-dark-primary hover:border-spidey-red hover:text-dark-secondary'
           }`}
@@ -109,17 +108,17 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
 
         <button
           type="button"
-          aria-pressed={activeTab === 'workflow'}
-          onClick={() => setActiveTab('workflow')}
+          aria-pressed={activeTab === 'roadmap'}
+          onClick={() => setActiveTab('roadmap')}
           className={`inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border font-label font-bold text-label-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary ${
-            activeTab === 'workflow'
+            activeTab === 'roadmap'
               ? 'bg-spidey-red border-spidey-red text-white hover:bg-dark-secondary-container'
               : 'bg-dark-surface-container-high border-arcade-frame text-dark-primary hover:border-spidey-red hover:text-dark-secondary'
           }`}
         >
-          <ShieldCheck
+          <ListChecks
             className={`w-4 h-4 shrink-0 ${
-              activeTab === 'workflow' ? 'text-white' : 'text-dark-secondary'
+              activeTab === 'roadmap' ? 'text-white' : 'text-dark-secondary'
             }`}
             aria-hidden="true"
           />
@@ -142,24 +141,24 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
               aria-hidden="true"
             />
           )}
-          <span>{copied ? 'Link Copied' : 'Copy Case Study Link'}</span>
+          <span>{copied ? 'Link Copied' : 'Copy Link'}</span>
         </button>
       </section>
 
-      {/* Interactive Architecture / Approval Flow Output Preview */}
+      {/* Interactive Overview / Roadmap Panel */}
       <section className="p-gutter-lg rounded border border-arcade-frame/60 border-l-4 border-l-spidey-red bg-dark-surface-container-lowest flex flex-col gap-gutter-md">
-        <div className="flex items-center justify-between gap-gutter-sm border-b border-arcade-frame/40 pb-gutter-sm">
+        <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-arcade-frame/40 pb-gutter-sm">
           <span className="font-body text-label-sm text-dark-secondary uppercase">
-            {activeTab === 'architecture'
+            {activeTab === 'overview'
               ? project.architectureTitle
-              : project.workflowTitle}
+              : project.roadmapTitle}
           </span>
-          <span className="font-body text-label-sm text-dark-primary tabular-nums">
+          <span className="font-body text-label-sm text-dark-primary">
             {project.architectureTag}
           </span>
         </div>
 
-        {activeTab === 'architecture' ? (
+        {activeTab === 'overview' ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
             {project.architectureSpecs.map((spec) => (
               <div key={spec.label} className="flex flex-col gap-gutter-xs">
@@ -167,7 +166,7 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
                   {spec.label}
                 </span>
                 <span
-                  className={`font-headline font-bold text-headline-md tabular-nums ${
+                  className={`font-headline font-bold text-headline-md ${
                     spec.tone === 'primary'
                       ? 'text-dark-primary'
                       : spec.tone === 'secondary'
@@ -182,7 +181,7 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
           </div>
         ) : (
           <div className="flex flex-col gap-gutter-sm">
-            {project.workflowSteps.map((step) => (
+            {project.roadmapSteps.map((step) => (
               <p
                 key={step}
                 className="font-body text-body-md text-dark-on-surface-variant text-pretty"
@@ -194,7 +193,7 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
         )}
       </section>
 
-      {/* Architecture & Outcome Narrative */}
+      {/* Scope & Note Narrative */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pt-gutter-sm">
         <div className="flex flex-col gap-gutter-sm border-l-2 border-spidey-red pl-gutter-md">
           <h2 className="font-headline font-bold text-headline-md text-dark-secondary">
@@ -207,10 +206,10 @@ export function SystemDetailView({ project }: { project: SystemProject }) {
 
         <div className="flex flex-col gap-gutter-sm border-l-2 border-arcade-frame pl-gutter-md">
           <h2 className="font-headline font-bold text-headline-md text-dark-primary">
-            {project.solutionTitle}
+            {project.noteTitle}
           </h2>
           <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-            {project.solutionBody}
+            {project.noteBody}
           </p>
         </div>
       </section>

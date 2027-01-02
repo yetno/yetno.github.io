@@ -6,21 +6,16 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowUpRight,
-  Briefcase,
   Check,
   CheckCircle2,
   Code2,
   Copy,
+  Instagram,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_HREF,
-} from '@/lib/portfolio-data';
+import { CONTACT_INFO, PROFILE } from '@/lib/portfolio-data';
 
 export function ContactView() {
   const [name, setName] = useState('');
@@ -30,7 +25,6 @@ export function ContactView() {
   const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mapError, setMapError] = useState(false);
-  const [profileNotice, setProfileNotice] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -44,16 +38,10 @@ export function ContactView() {
 
   const handleCopyEmail = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(CONTACT_EMAIL).catch(() => {});
+      navigator.clipboard.writeText(CONTACT_INFO.email).catch(() => {});
     }
     setCopiedEmail(true);
     window.setTimeout(() => setCopiedEmail(false), 1800);
-  };
-
-  const handleProfileClick = (platform: string) => {
-    setProfileNotice(
-      `${platform} profile URL can be added in portfolio data. In the meantime, please email ${CONTACT_EMAIL}.`
-    );
   };
 
   return (
@@ -66,7 +54,7 @@ export function ContactView() {
             className="inline-flex items-center gap-gutter-xs font-label font-bold text-label-lg text-dark-primary hover:text-accent transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Back to Portfolio</span>
+            <span>Back to Home</span>
           </Link>
         </div>
 
@@ -75,9 +63,9 @@ export function ContactView() {
         </h1>
 
         <p className="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
-          Available for logistics operations, Google Apps Script &amp; Python
-          automation, and data pipeline projects. Send a direct note or connect
-          below.
+          I&apos;m open to talking about warehouse operations, system
+          operations, workflows, my journey, technology, IT projects, and job
+          offers.
         </p>
       </section>
 
@@ -123,7 +111,7 @@ export function ContactView() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="raka@company.io"
+                  placeholder="name@domain.com"
                   className="w-full rounded border border-arcade-frame/60 bg-dark-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-spidey-red focus:ring-1 focus:ring-spidey-red focus:outline-none"
                 />
               </div>
@@ -144,13 +132,13 @@ export function ContactView() {
                 className="w-full rounded border border-arcade-frame/60 bg-dark-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:border-spidey-red focus:ring-1 focus:ring-spidey-red focus:outline-none"
               >
                 <option value="logistics">
-                  Logistics &amp; Warehouse Operations
+                  Warehouse Operations &amp; Floor Control
+                </option>
+                <option value="wms">
+                  WMS Administration &amp; Logistics Coordination
                 </option>
                 <option value="automation">
-                  Python &amp; Google Apps Script Automation
-                </option>
-                <option value="scraping">
-                  Web Scraping &amp; Data Pipelines
+                  IT Support, Linux &amp; Automation
                 </option>
                 <option value="other">General Inquiry</option>
               </select>
@@ -170,7 +158,7 @@ export function ContactView() {
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me about your stack, timeline, or what you're looking to solve..."
+                placeholder="Tell me about your team, project, or question..."
                 className="w-full rounded border border-arcade-frame/60 bg-dark-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-spidey-red focus:ring-1 focus:ring-spidey-red focus:outline-none"
               />
             </div>
@@ -185,7 +173,7 @@ export function ContactView() {
               </button>
 
               <span className="font-body text-label-sm text-dark-on-surface-variant">
-                Usually replies within 24 hours
+                Form preview (or reach me directly on email/IG)
               </span>
             </div>
 
@@ -200,15 +188,15 @@ export function ContactView() {
                   aria-hidden="true"
                 />
                 <span className="font-body text-body-md text-dark-on-surface">
-                  Thanks, {submittedName}. Message queued — Suyitno will get
-                  back to you shortly.
+                  Thanks, {submittedName}. Your message is queued in preview —
+                  for immediate replies, email {CONTACT_INFO.email}.
                 </span>
               </div>
             )}
           </form>
         </section>
 
-        {/* Right Column: Map & Social Links */}
+        {/* Right Column: Map & Direct Links */}
         <aside className="lg:col-span-5 flex flex-col gap-gutter-lg">
           {/* Location & Map Card */}
           <section
@@ -229,7 +217,6 @@ export function ContactView() {
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-dark-surface-container-lowest via-horizon/40 to-dark-surface-container-low" />
               )}
-              {/* Stylized Location Pin Overlay */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-lowest/90 border-2 border-spidey-red ring-2 ring-arcade-frame">
                   <MapPin
@@ -240,23 +227,23 @@ export function ContactView() {
               </div>
             </div>
             <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-sm">
+              <div className="flex items-start justify-between gap-gutter-sm">
                 <h2 className="font-title font-bold text-title-md text-dark-on-surface">
-                  Bojonegoro, Indonesia
+                  {PROFILE.location.publicDisplay}
                 </h2>
                 <span className="font-body text-label-sm text-dark-secondary tabular-nums whitespace-nowrap shrink-0">
                   UTC+7 (WIB)
                 </span>
               </div>
               <p className="font-body text-body-md text-dark-on-surface-variant">
-                On-site in Bojonegoro &amp; East Java or remote worldwide.
+                East Java, Indonesia · Available on-site or remote.
               </p>
             </div>
           </section>
 
-          {/* Social & Direct Links Card */}
+          {/* Elsewhere Card */}
           <section
-            aria-label="Social links"
+            aria-label="Direct links"
             className="p-gutter-lg rounded-md border border-arcade-frame/60 border-l-4 border-l-spidey-red bg-dark-surface-container-low flex flex-col gap-gutter-md"
           >
             <h2 className="font-headline font-bold text-headline-md text-dark-secondary">
@@ -275,7 +262,7 @@ export function ContactView() {
                     aria-hidden="true"
                   />
                   <span className="font-label font-bold text-label-lg truncate">
-                    {copiedEmail ? 'Copied to clipboard' : CONTACT_EMAIL}
+                    {copiedEmail ? 'Copied to clipboard' : CONTACT_INFO.email}
                   </span>
                 </span>
                 {copiedEmail ? (
@@ -292,16 +279,18 @@ export function ContactView() {
               </button>
 
               <a
-                href={CONTACT_PHONE_HREF}
+                href={CONTACT_INFO.github}
+                target="_blank"
+                rel="noreferrer"
                 className="w-full flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-arcade-frame/60 bg-dark-surface-container-high text-dark-on-surface transition-colors duration-150 ease-out hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
               >
-                <span className="inline-flex items-center gap-gutter-sm">
-                  <Phone
+                <span className="inline-flex items-center gap-gutter-sm min-w-0">
+                  <Code2
                     className="w-4 h-4 text-dark-primary shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="font-label font-bold text-label-lg tabular-nums">
-                    {CONTACT_PHONE_DISPLAY}
+                  <span className="font-label font-bold text-label-lg truncate">
+                    GitHub · {CONTACT_INFO.githubHandle}
                   </span>
                 </span>
                 <ArrowUpRight
@@ -310,55 +299,27 @@ export function ContactView() {
                 />
               </a>
 
-              <button
-                type="button"
-                onClick={() => handleProfileClick('GitHub')}
-                className="w-full flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-arcade-frame/60 bg-dark-surface-container-high text-dark-on-surface cursor-pointer transition-colors duration-150 ease-out hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+              <a
+                href={CONTACT_INFO.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-arcade-frame/60 bg-dark-surface-container-high text-dark-on-surface transition-colors duration-150 ease-out hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
               >
                 <span className="inline-flex items-center gap-gutter-sm min-w-0">
-                  <Code2
+                  <Instagram
                     className="w-4 h-4 text-dark-secondary shrink-0"
                     aria-hidden="true"
                   />
                   <span className="font-label font-bold text-label-lg truncate">
-                    GitHub · Add Profile Link
+                    Instagram · {CONTACT_INFO.instagramHandle}
                   </span>
                 </span>
                 <ArrowUpRight
                   className="w-4 h-4 text-dark-primary shrink-0"
                   aria-hidden="true"
                 />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleProfileClick('LinkedIn')}
-                className="w-full flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-arcade-frame/60 bg-dark-surface-container-high text-dark-on-surface cursor-pointer transition-colors duration-150 ease-out hover:border-spidey-red hover:text-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
-              >
-                <span className="inline-flex items-center gap-gutter-sm min-w-0">
-                  <Briefcase
-                    className="w-4 h-4 text-dark-primary shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span className="font-label font-bold text-label-lg truncate">
-                    LinkedIn · Add Profile Link
-                  </span>
-                </span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-dark-secondary shrink-0"
-                  aria-hidden="true"
-                />
-              </button>
+              </a>
             </div>
-
-            {profileNotice && (
-              <p
-                role="status"
-                className="font-body text-label-sm text-dark-on-surface-variant border-t border-arcade-frame/40 pt-gutter-sm"
-              >
-                {profileNotice}
-              </p>
-            )}
           </section>
         </aside>
       </div>

@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "document_type": "portfolio_profile",
+  "language": "id",
+  "profile": {
+    "display_name": "Suyitno",
+    "preferred_name": "Yitno",
+    "professional_headline": "Logistics Operations | Warehouse Administration | Floor Control",
+    "short_bio": "Profesional operasional logistik dengan pengalaman di lingkungan warehouse dan e-commerce fulfillment. Memiliki pengalaman dalam operasional inbound dan outbound, administrasi WMS, akurasi inventaris, koordinasi proses gudang, serta floor control. Memiliki minat kuat pada teknologi, Linux, programming, dan otomasi proses kerja.",
+    "location": {
+      "region": "Bojonegoro, Jawa Timur",
+      "country": "Indonesia",
+      "public_display_recommendation": "Jawa Timur, Indonesia"
+    },
+    "nationality": "Indonesia",
+    "education_level": "SMK",
+    "field_of_study": "Teknik Komputer dan Jaringan (TKJ)",
+    "graduation_year": 2019
+  },
+  "professional_summary": {
+    "industry": [
+      "Logistik",
+      "Pergudangan",
+      "E-commerce fulfillment"
+    ],
+    "experience_highlights": [
+      "Pengalaman operasional warehouse dan proses sortir.",
+      "Pengalaman administrasi warehouse menggunakan Warehouse Management System (WMS).",
+      "Pengalaman koordinasi aktivitas operasional di area floor control.",
+      "Terbiasa bekerja dengan data manifest, inventaris, barcode scanner, dan label printer."
+    ],
+    "career_direction": [
+      "Warehouse Operations",
+      "Floor Control",
+      "Logistics Coordination",
+      "Warehouse Systems and Process Improvement",
+      "IT Support and Automation"
+    ]
+  },
+  "work_experience": [
+    {
+      "company": "SPX Express",
+      "position": "Warehouse Operator / Daily Worker",
+      "start": "2024-05",
+      "end": "2025-10",
+      "status": "previous",
+      "responsibilities": [
+        "Melaksanakan proses operasional warehouse, termasuk sortir dan scanning paket.",
+        "Mendukung proses routing, loading, dan unloading.",
+        "Mengikuti alur kerja operasional untuk mendukung kelancaran proses inbound dan outbound."
+      ],
+      "skills_used": [
+        "Warehouse Operations",
+        "Parcel Sorting",
+        "Barcode Scanning",
+        "Routing",
+        "Loading and Unloading"
+      ]
+    },
+    {
+      "company": "SPX Express",
+      "position": "Warehouse Administrator",
+      "start": "2025-10",
+      "end": "2026-09",
+      "status": "previous",
+      "responsibilities": [
+        "Mengelola dan memeriksa manifest inbound dan outbound melalui WMS.",
+        "Melakukan pemeriksaan inventaris dan mencocokkan data fisik dengan database.",
+        "Berkoordinasi dengan operator sortir dan pengemudi hub terkait jadwal line-haul.",
+        "Menggunakan barcode scanner, label printer, dan terminal komputer untuk mendukung operasional.",
+        "Membantu troubleshooting dasar pada perangkat operasional."
+      ],
+      "skills_used": [
+        "Warehouse Management System (WMS)",
+        "Data Entry and Verification",
+        "Inventory Auditing",
+        "Manifest Administration",
+        "Operational Reporting",
+        "Basic Hardware Troubleshooting"
+      ]
+    },
+    {
+      "company": "SPX Express",
+      "position": "Floor Controller",
+      "start": "2026-10-01",
+      "end": null,
+      "status": "current",
+      "responsibilities": [
+        "Menjalankan peran Floor Controller sejak 1 Oktober 2026."
+      ],
+      "responsibilities_detail_status": "Tambahkan rincian tugas harian, area tanggung jawab, indikator kinerja, dan pencapaian setelah dikonfirmasi.",
+      "skills_used": [
+        "Floor Control",
+        "Warehouse Operations",
+        "Operational Coordination"
+      ]
+    }
+  ],
+  "skills": {
+    "logistics_and_warehouse": [
+      "Warehouse Operations",
+      "Inbound and Outbound Processes",
+      "Warehouse Management System (WMS)",
+      "Manifest Processing",
+      "Inventory Checking",
+      "Inventory Data Reconciliation",
+      "Parcel Sorting and Scanning",
+      "Routing",
+      "Loading and Unloading",
+      "Operational Coordination",
+      "Floor Control"
+    ],
+    "technical_and_it": [
+      "Basic Computer Troubleshooting",
+      "Barcode Scanner and Label Printer Operation",
+      "PC Terminal Operation",
+      "Basic Networking Knowledge (TKJ)"
+    ],
+    "software_and_tools": [
+      "Linux",
+      "Arch Linux",
+      "Python",
+      "VSCodium",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Google Apps Script"
+    ],
+    "skill_level_note": "Daftar teknologi mencakup hal yang pernah dipelajari, dicoba, atau diminati. Jangan tampilkan semuanya sebagai keahlian profesional sebelum tingkat penguasaan dan contoh hasil kerja diverifikasi."
+  },
+  "projects_and_learning": [
+    {
+      "name": "Corporate Communication Integrated Dashboard 2027",
+      "category": "Dashboard / UI-UX",
+      "status": "Concept and design exploration",
+      "description": "Eksplorasi desain ulang dashboard corporate communication dengan pendekatan UI yang lebih bersih, modern, flat, dan profesional.",
+      "technologies": [
+        "Web UI",
+        "Dashboard Design"
+      ],
+      "public_portfolio_note": "Tambahkan screenshot dan tautan demo jika proyek sudah dibuat."
+    },
+    {
+      "name": "Google Apps Script Web Dashboard",
+      "category": "Web Development / Automation",
+      "status": "Planning and learning",
+      "description": "Eksplorasi pembuatan dashboard web menggunakan Google Apps Script, termasuk alur pengembangan, deployment, dan penanganan bug.",
+      "technologies": [
+        "Google Apps Script",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "public_portfolio_note": "Tambahkan fitur yang benar-benar selesai dan tautan demo atau repository."
+    },
+    {
+      "name": "Kinetic Typography Lyric Video",
+      "category": "Creative Coding / Motion Design",
+      "status": "Concept and implementation planning",
+      "description": "Konsep video lirik 2D dengan kinetic typography, animasi UI, gerakan kamera, dan sinkronisasi lirik menggunakan teknologi web.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "public_portfolio_note": "Gunakan materi musik yang memiliki izin penggunaan saat dipublikasikan."
+    },
+    {
+      "name": "Linux Desktop and Development Environment",
+      "category": "Linux / Personal Lab",
+      "status": "Hands-on experimentation",
+      "description": "Eksperimen instalasi dan konfigurasi Linux, desktop environment, aplikasi pengembangan, Python environment, dan kompatibilitas aplikasi.",
+      "technologies": [
+        "Arch Linux",
+        "Hyprland",
+        "LXQt",
+        "KDE Plasma",
+        "Python",
+        "VSCodium"
+      ],
+      "public_portfolio_note": "Tambahkan dokumentasi konfigurasi, troubleshooting, dan screenshot yang tidak memuat informasi pribadi."
+    }
+  ],
+  "interests": [
+    "Linux and open-source software",
+    "Networking and system administration",
+    "Python and web automation",
+    "AI-assisted workflow automation",
+    "Warehouse technology and logistics systems",
+    "UI/UX and dashboard design",
+    "Creative coding and motion graphics",
+    "Football Manager and football tactics",
+    "eFootball Mobile"
+  ],
+  "hardware_and_lab": {
+    "personal_computer": {
+      "device": "ASUS K45VD",
+      "cpu": "Intel Core i3-3120M",
+      "ram": "4 GB",
+      "storage": "128 GB SSD",
+      "graphics": [
+        "Intel HD Graphics 4000",
+        "NVIDIA GeForce 610M"
+      ],
+      "note": "Spesifikasi perangkat yang pernah disebutkan; perbarui jika perangkat sudah berubah."
+    },
+    "lab_focus": [
+      "Linux desktop configuration",
+      "Python development environment",
+      "Basic troubleshooting",
+      "Application compatibility testing"
+    ]
+  },
+  "portfolio_preferences": {
+    "visual_style": [
+      "Clean and modern",
+      "Flat design",
+      "Professional",
+      "Minimal visual clutter",
+      "Avoid excessive 3D effects"
+    ],
+    "suggested_sections": [
+      "Hero / Introduction",
+      "About Me",
+      "Experience",
+      "Skills",
+      "Projects",
+      "Learning and Lab",
+      "Contact"
+    ],
+    "suggested_positioning": "Tonjolkan pengalaman nyata di bidang logistik dan warehouse sebagai fondasi profesional. Tampilkan teknologi dan proyek digital sebagai jalur pengembangan kompetensi."
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "linkedin": "",
+    "github": "",
+    "portfolio_url": ""
+  },
+  "private_information_excluded": [
+    "Tanggal lahir lengkap",
+    "Nominal gaji dan cicilan",
+    "Informasi pemeriksaan kredit atau riwayat pinjaman",
+    "Rencana migrasi dan anggaran pribadi",
+    "Alamat rumah atau lokasi presisi",
+    "Informasi akun dan identitas sensitif"
+  ],
+  "verification_notes": [
+    "Nama tampilan Suyitno diambil dari informasi CV yang pernah dibahas; konfirmasi ejaan nama publik sebelum dipublikasikan.",
+    "Tanggal mulai Floor Controller adalah 1 Oktober 2026 berdasarkan klarifikasi terbaru.",
+    "Rentang bulan pada riwayat posisi sebelumnya merupakan perkiraan berdasarkan kronologi yang pernah disampaikan.",
+    "Rincian tugas Floor Controller belum lengkap dan perlu ditambahkan berdasarkan pekerjaan aktual.",
+    "Belum ada tautan repository, demo, sertifikat, atau kontak publik yang dikonfirmasi.",
+    "Pisahkan skill yang sudah dikuasai dari teknologi yang masih dipelajari."
+  ]
+}

@@ -1,4 +1,8 @@
-export type SystemCategory = 'dashboards' | 'automation' | 'analytics';
+export type SystemCategory =
+  | 'dashboard'
+  | 'automation'
+  | 'creative'
+  | 'linux-lab';
 
 export interface SystemAttribute {
   label: string;
@@ -14,18 +18,16 @@ export interface SystemArchitectureSpec {
 
 export interface SystemProject {
   slug: string;
-  shortTitle: string;
   title: string;
   category: SystemCategory;
   categoryLabel: string;
-  badgeText: string;
+  status: string;
   summary: string;
   detailDescription: string;
-  shortSummary: string;
   stackSummary: string;
-  shortStackLabel: string;
+  technologies: string[];
   actionLabel: string;
-  detailPillLabel: string;
+  detailBadgeLabel: string;
   detailHighlight: string;
   attributes: SystemAttribute[];
   primaryTabLabel: string;
@@ -33,289 +35,378 @@ export interface SystemProject {
   architectureTitle: string;
   architectureTag: string;
   architectureSpecs: SystemArchitectureSpec[];
-  workflowTitle: string;
-  workflowSteps: string[];
+  roadmapTitle: string;
+  roadmapSteps: string[];
   scopeTitle: string;
   scopeBody: string;
-  solutionTitle: string;
-  solutionBody: string;
+  noteTitle: string;
+  noteBody: string;
 }
 
-export const SYSTEM_PROJECTS: SystemProject[] = [
-  {
-    slug: 'sig-csr-pabrik-tuban',
-    shortTitle: 'SIG | CSR – Pabrik Tuban',
-    title: 'SIG | CSR – Pabrik Tuban Management System',
-    category: 'dashboards',
-    categoryLabel: 'Dashboards',
-    badgeText: '13 Roles · 31 Submenus',
-    summary:
-      'Web dashboard with 3 core menus, 31 submenus, manual SHA-256 email login, 13-role access control, approval workflow, and dark/light mode.',
-    detailDescription:
-      'Web management dashboard featuring 3 core menus and 31 submenus, manual SHA-256 email authentication, 13-role access control, multi-stage approval workflows, and dark/light mode support.',
-    shortSummary:
-      'Web management dashboard with 31 submenus, SHA-256 email login, 13-role access control, and approval workflows.',
-    stackSummary: 'Apps Script · Sheets · Drive',
-    shortStackLabel: 'Apps Script',
-    actionLabel: 'Inspect Case Study',
-    detailPillLabel: 'Web Management Dashboard',
-    detailHighlight: '13-Role Access Control',
-    attributes: [
-      { label: 'Core Menus', value: '3 Menus', tone: 'primary' },
-      { label: 'Submenus', value: '31 Modules', tone: 'secondary' },
-      { label: 'Access Control', value: '13 Roles', tone: 'primary' },
-      { label: 'Primary Stack', value: 'Apps Script', tone: 'secondary' },
-    ],
-    primaryTabLabel: 'Inspect Architecture',
-    secondaryTabLabel: 'View Approval Flow',
-    architectureTitle: 'System Architecture Specs',
-    architectureTag: 'GAS · Sheets · Drive',
-    architectureSpecs: [
-      { label: 'Auth Security', value: 'Email + SHA-256', tone: 'default' },
-      { label: 'Storage Layer', value: 'Sheets + Drive', tone: 'primary' },
-      { label: 'UI Theme', value: 'Dark / Light', tone: 'secondary' },
-    ],
-    workflowTitle: '13-Role Approval Workflow',
-    workflowSteps: [
-      '1. Authenticate user session via manual email login and SHA-256 hashed credentials.',
-      '2. Resolve user permissions across 13 distinct roles to render authorized menus and 31 submenus.',
-      '3. Route CSR submissions through multi-stage approval workflows backed by Google Sheets & Drive.',
-    ],
-    scopeTitle: 'Scope & Requirements',
-    scopeBody:
-      'Needed a centralized CSR management portal without external server hosting, supporting strict 13-role permissions and multi-level document approvals.',
-    solutionTitle: 'Delivered Solution',
-    solutionBody:
-      'Built a full web app on Google Apps Script, Sheets, Drive, JavaScript, and HTML/CSS with 31 structured submenus and dark/light theme switching.',
+export const PROFILE = {
+  displayName: 'Suyitno',
+  preferredName: 'Yitno',
+  headline: 'Warehouse Floor Control & Tech Enthusiast',
+  shortBio:
+    'I work on the warehouse floor coordinating inbound and outbound flow, WMS administration, inventory accuracy, and daily parcel operations. Outside the floor, I spend my time exploring Linux, programming, IT projects, and practical ways to simplify everyday workflows.',
+  location: {
+    region: 'Bojonegoro, Indonesia',
+    country: 'Indonesia',
+    publicDisplay: 'Bojonegoro, Indonesia',
   },
-  {
-    slug: 'google-maps-lead-scraper',
-    shortTitle: 'Google Maps Lead Scraper',
-    title: 'Google Maps Business Lead Scraper',
-    category: 'automation',
-    categoryLabel: 'Automation',
-    badgeText: 'Lead Enrichment',
-    summary:
-      'Automated business data extractor from Google Maps that enriches business listings with website email addresses and social media links.',
-    detailDescription:
-      'Automated business intelligence scraper powered by Python, Playwright, and BeautifulSoup that extracts local Google Maps listings and enriches each record with verified contact emails and social media links.',
-    shortSummary:
-      'Python & Playwright extractor enriching Google Maps business listings with website emails and social links.',
-    stackSummary: 'Python · Playwright · BS4',
-    shortStackLabel: 'Playwright',
-    actionLabel: 'View Specs',
-    detailPillLabel: 'Automated Extraction Pipeline',
-    detailHighlight: 'Multi-Stage Enrichment',
-    attributes: [
-      { label: 'Engine', value: 'Playwright', tone: 'primary' },
-      { label: 'HTML Parser', value: 'BeautifulSoup', tone: 'secondary' },
-      { label: 'Output Format', value: 'CSV / JSON', tone: 'primary' },
-      { label: 'Primary Stack', value: 'Python', tone: 'secondary' },
-    ],
-    primaryTabLabel: 'Inspect Architecture',
-    secondaryTabLabel: 'View Pipeline Flow',
-    architectureTitle: 'Extraction Architecture Specs',
-    architectureTag: 'Python · Playwright · BS4',
-    architectureSpecs: [
-      { label: 'Browser Mode', value: 'Headless Chromium', tone: 'default' },
-      { label: 'Enrichment', value: 'Email & Socials', tone: 'primary' },
-      { label: 'Export Layer', value: 'Structured CSV', tone: 'secondary' },
-    ],
-    workflowTitle: 'Automated Lead Enrichment Flow',
-    workflowSteps: [
-      '1. Launch headless Playwright browser across target geographic queries and scroll dynamically through Google Maps results.',
-      '2. Parse business profiles, coordinates, categories, ratings, phone numbers, and linked websites into a deduplicated queue.',
-      '3. Crawl business homepages and contact pages via BeautifulSoup to extract email addresses and active social media links.',
-    ],
-    scopeTitle: 'Scope & Requirements',
-    scopeBody:
-      'Manual lead collection from maps listings and individual company websites was repetitive, slow, and prone to missing contact channels.',
-    solutionTitle: 'Delivered Solution',
-    solutionBody:
-      'Engineered a resilient Python automation pipeline combining Playwright rendering with BeautifulSoup parsing to export outreach-ready datasets.',
+  nationality: 'Indonesia',
+  education: {
+    level: 'SMK (Vocational High School)',
+    fieldOfStudy: 'Computer and Network Engineering (TKJ)',
+    graduationYear: 2019,
   },
-  {
-    slug: 'fm-moneyball-tool',
-    shortTitle: 'FM24/FM26 Moneyball Tool',
-    title: 'FM24/FM26 Tactical & Moneyball Tool',
-    category: 'analytics',
-    categoryLabel: 'Analytics',
-    badgeText: 'Moneyball Stats',
-    summary:
-      'Squad analysis script parsing HTML and CSV exports to rapidly map player statistics and tactical recruitment needs.',
-    detailDescription:
-      'Data-driven Football Manager squad and recruitment analysis tool that ingests raw HTML and CSV exports, computes role-weighted Moneyball metrics, and highlights tactical gaps across formations.',
-    shortSummary:
-      'Squad analysis script parsing HTML/CSV exports to map player stats and tactical needs rapidly.',
-    stackSummary: 'Python · CSV · HTML Parsing',
-    shortStackLabel: 'Python · CSV',
-    actionLabel: 'View Specs',
-    detailPillLabel: 'Sports Analytics Utility',
-    detailHighlight: 'Role-Weighted Scoring',
-    attributes: [
-      { label: 'Input Format', value: 'HTML / CSV', tone: 'primary' },
-      { label: 'Game Support', value: 'FM24 & FM26', tone: 'secondary' },
-      { label: 'Evaluation', value: 'Tactical Fit', tone: 'primary' },
-      { label: 'Primary Stack', value: 'Python', tone: 'secondary' },
-    ],
-    primaryTabLabel: 'Inspect Architecture',
-    secondaryTabLabel: 'View Analysis Flow',
-    architectureTitle: 'Analytics Engine Specs',
-    architectureTag: 'Python · CSV · HTML',
-    architectureSpecs: [
-      { label: 'Ingestion', value: 'Batch HTML/CSV', tone: 'default' },
-      { label: 'Metrics Model', value: 'Per-90 Stats', tone: 'primary' },
-      { label: 'Use Case', value: 'Squad Scouting', tone: 'secondary' },
-    ],
-    workflowTitle: 'Tactical Evaluation Workflow',
-    workflowSteps: [
-      '1. Export custom squad and shortlist views directly from Football Manager as HTML or CSV tables.',
-      '2. Normalize player attribute ranges, wage structures, and per-90 match statistics using Python parsing scripts.',
-      '3. Rank candidates by tactical role suitability to pinpoint undervalued transfers and squad depth needs.',
-    ],
-    scopeTitle: 'Scope & Requirements',
-    scopeBody:
-      'Comparing dozens of scouting shortlist players manually inside the in-game UI obscures underlying per-90 efficiency and contract value.',
-    solutionTitle: 'Delivered Solution',
-    solutionBody:
-      'Built a fast local Python parser that transforms raw FM exports into clear, comparable recruitment matrices for rapid tactical decisions.',
-  },
-  {
-    slug: 'cloud-content-ai-pipeline',
-    shortTitle: 'Cloud Content & AI Pipeline',
-    title: 'Automated Cloud Content & AI Pipeline',
-    category: 'automation',
-    categoryLabel: 'Automation',
-    badgeText: 'Cloud & AI',
-    summary:
-      'Automated cloud-based content generation and processing workflow integrating Hugging Face Spaces, Cloudflare, and OpenRouter.',
-    detailDescription:
-      'End-to-end cloud automation pipeline orchestrating Hugging Face Spaces compute, Cloudflare edge routing, and OpenRouter LLM endpoints for scheduled content generation and structured processing.',
-    shortSummary:
-      'Automated cloud workflows powered by Hugging Face Spaces, Cloudflare, and OpenRouter.',
-    stackSummary: 'HF Spaces · Cloudflare · OpenRouter',
-    shortStackLabel: 'Cloudflare',
-    actionLabel: 'View Specs',
-    detailPillLabel: 'Cloud Automation Workflow',
-    detailHighlight: 'Edge + Model Routing',
-    attributes: [
-      { label: 'Compute Host', value: 'HF Spaces', tone: 'primary' },
-      { label: 'Edge Layer', value: 'Cloudflare', tone: 'secondary' },
-      { label: 'Model Gateway', value: 'OpenRouter', tone: 'primary' },
-      { label: 'Workflow', value: 'Automated', tone: 'secondary' },
-    ],
-    primaryTabLabel: 'Inspect Architecture',
-    secondaryTabLabel: 'View Pipeline Flow',
-    architectureTitle: 'Cloud Pipeline Specs',
-    architectureTag: 'HF Spaces · CF · OpenRouter',
-    architectureSpecs: [
-      { label: 'Orchestration', value: 'HF Spaces', tone: 'default' },
-      { label: 'Routing & Proxy', value: 'Cloudflare', tone: 'primary' },
-      { label: 'Inference API', value: 'OpenRouter', tone: 'secondary' },
-    ],
-    workflowTitle: 'Automated Content Workflow',
-    workflowSteps: [
-      '1. Trigger processing jobs via lightweight Cloudflare edge routes with clean request validation and caching.',
-      '2. Execute transformation tasks and prompt chains routed flexibly across models through OpenRouter.',
-      '3. Run long-lived workers and interactive previews inside Hugging Face Spaces with minimal infrastructure overhead.',
-    ],
-    scopeTitle: 'Scope & Requirements',
-    scopeBody:
-      'Needed a low-cost, zero-maintenance cloud workflow capable of chaining content drafting, formatting, and automated processing reliably.',
-    solutionTitle: 'Delivered Solution',
-    solutionBody:
-      'Connected Cloudflare edge services with Hugging Face Spaces and OpenRouter to deliver a modular, easily adaptable content pipeline.',
-  },
-];
+  positioning:
+    'Grounded in hands-on warehouse operations, driven by curiosity for systems, Linux, and technology.',
+};
 
-export const ANALYTICS_METRICS = [
-  {
-    label: 'CSR Portal Scope',
-    value: '31 Submenus',
-    sublabel: '13 role-based access levels',
-    tone: 'primary' as const,
-  },
-  {
-    label: 'Logistics Ops',
-    value: '29+ Months',
-    sublabel: 'SPX Express First, Last & Floor',
-    tone: 'secondary' as const,
-  },
-  {
-    label: 'Automation Stack',
-    value: 'Python + GAS',
-    sublabel: 'Playwright, BS4 & Apps Script',
-    tone: 'primary' as const,
-  },
-];
-
-export const ANALYTICS_PROJECTS = [
-  {
-    stack: 'Python · CSV & HTML Parsing',
-    title: 'FM24/FM26 Tactical & Moneyball Tool',
-    description:
-      'Recruiting and match performance analyzer built on Football Manager HTML/CSV exports to evaluate tactical efficiency and player value.',
-    href: '/systems',
-    cta: 'View Systems',
-  },
-  {
-    stack: 'Python · Playwright · BeautifulSoup',
-    title: 'Google Maps Business Lead Scraper',
-    description:
-      'Automated lead extraction pipeline gathering local business contacts, ratings, and coordinates into structured datasets for outreach.',
-    href: '/systems',
-    cta: 'View Systems',
-  },
-  {
-    stack: 'Google Apps Script · Sheets',
-    title: 'SIG | CSR – Pabrik Tuban Analytics',
-    description:
-      'Real-time CSR program monitoring, approval workflow tracking, and multi-role reporting across 3 menus and 31 submenus.',
-    href: '/systems/sig-csr-pabrik-tuban',
-    cta: 'Inspect Case Study',
-  },
-];
+export const PROFESSIONAL_SUMMARY = {
+  industry: ['Logistics', 'Warehousing', 'E-commerce Fulfillment'],
+  experienceHighlights: [
+    'Hands-on warehouse operations and parcel sorting experience.',
+    'Warehouse administration using a Warehouse Management System (WMS).',
+    'Operational activity coordination in floor control areas.',
+    'Experienced working with manifests, inventory records, barcode scanners, and label printers.',
+  ],
+  careerDirection: [
+    'Warehouse Operations',
+    'Floor Control',
+    'Logistics Coordination',
+    'Warehouse Systems and Process Improvement',
+    'IT Support and Automation',
+  ],
+};
 
 export const EXPERIENCE_TIMELINE = [
   {
-    role: 'Floor Controller · SPX Express (via outsourcing vendor)',
-    period: 'Oktober 2026 – Sekarang',
-    description:
-      'Managing warehouse operational flow directly from the floor (Senin – Sabtu, 15:00 – 23:00), coordinating parcel sorting, staging, and dispatch targets.',
+    company: 'SPX Express',
+    role: 'Floor Controller',
+    period: 'October 1, 2026 – Present',
+    status: 'current' as const,
+    responsibilities: [
+      'Serving in the Floor Controller role since October 1, 2026.',
+    ],
+    note: 'Detailed daily responsibilities, areas of ownership, KPIs, and achievements will be added once confirmed.',
+    skillsUsed: ['Floor Control', 'Warehouse Operations', 'Operational Coordination'],
     tone: 'secondary' as const,
   },
   {
-    role: 'Operational Administrator · SPX Express',
-    period: '11 bulan',
-    description:
-      'Handled hub operational administration, daily throughput reporting, and workflow coordination at Temayang Hub, Kecamatan Dander, Bojonegoro.',
+    company: 'SPX Express',
+    role: 'Warehouse Administrator',
+    period: 'October 2025 – September 2026',
+    status: 'previous' as const,
+    responsibilities: [
+      'Managed and verified inbound and outbound manifests through the WMS.',
+      'Conducted inventory checks and reconciled physical stock against the database.',
+      'Coordinated with sorting operators and hub drivers on line-haul schedules.',
+      'Operated barcode scanners, label printers, and PC terminals to support daily operations.',
+      'Assisted with basic troubleshooting for operational hardware.',
+    ],
+    note: null,
+    skillsUsed: [
+      'Warehouse Management System (WMS)',
+      'Data Entry and Verification',
+      'Inventory Auditing',
+      'Manifest Administration',
+      'Operational Reporting',
+      'Basic Hardware Troubleshooting',
+    ],
     tone: 'primary' as const,
   },
   {
-    role: 'First-Mile Daily Worker Operator · SPX Express',
-    period: 'Agustus 2025 – Oktober 2025 (3 bulan)',
-    description:
-      'Executed first-mile parcel receiving, scanning, and outbound processing to keep hub intake schedules on track.',
-    tone: 'primary' as const,
-  },
-  {
-    role: 'Last-Mile Daily Worker Operator · SPX Express',
-    period: '15 bulan',
-    description:
-      'Managed last-mile parcel sorting and courier route distribution for timely regional delivery.',
+    company: 'SPX Express',
+    role: 'Warehouse Operator / Daily Worker',
+    period: 'May 2024 – October 2025',
+    status: 'previous' as const,
+    responsibilities: [
+      'Executed day-to-day warehouse operations, including parcel sorting and scanning.',
+      'Supported routing, loading, and unloading processes.',
+      'Followed standard operational workflows to keep inbound and outbound operations running smoothly.',
+    ],
+    note: null,
+    skillsUsed: [
+      'Warehouse Operations',
+      'Parcel Sorting',
+      'Barcode Scanning',
+      'Routing',
+      'Loading and Unloading',
+    ],
     tone: 'primary' as const,
   },
 ];
 
-export const CORE_TOOLKIT = [
-  { label: 'Floor Control & Logistics', tone: 'secondary' as const },
-  { label: 'Python & Playwright', tone: 'primary' as const },
-  { label: 'Google Apps Script', tone: 'secondary' as const },
-  { label: 'Arch Linux (bspwm)', tone: 'primary' as const },
-  { label: 'HTML / CSS / JS / Three.js', tone: 'secondary' as const },
-  { label: 'Computer Networking', tone: 'primary' as const },
+export const SKILLS = {
+  logisticsAndWarehouse: [
+    'Warehouse Operations',
+    'Inbound and Outbound Processes',
+    'Warehouse Management System (WMS)',
+    'Manifest Processing',
+    'Inventory Checking',
+    'Inventory Data Reconciliation',
+    'Parcel Sorting and Scanning',
+    'Routing',
+    'Loading and Unloading',
+    'Operational Coordination',
+    'Floor Control',
+  ],
+  technicalAndIt: [
+    'Basic Computer Troubleshooting',
+    'Barcode Scanner and Label Printer Operation',
+    'PC Terminal Operation',
+    'Basic Networking Knowledge (TKJ)',
+  ],
+  softwareAndTools: [
+    'Linux',
+    'Arch Linux',
+    'Python',
+    'VSCodium',
+    'HTML',
+    'CSS',
+    'JavaScript',
+    'Google Apps Script',
+  ],
+  levelNote:
+    'The software and tools list reflects technologies studied, tested, or actively explored, kept separate from proven day-to-day warehouse operations skills.',
+};
+
+export const SYSTEM_PROJECTS: SystemProject[] = [
+  {
+    slug: 'corporate-communication-dashboard-2027',
+    title: 'Corporate Communication Integrated Dashboard 2027',
+    category: 'dashboard',
+    categoryLabel: 'Dashboard / UI-UX',
+    status: 'Concept and design exploration',
+    summary:
+      'Redesign exploration for a corporate communication dashboard focused on a cleaner, modern, flat, and professional UI.',
+    detailDescription:
+      'Concept and interface redesign exploration for a corporate communication dashboard aimed at delivering a cleaner, modern, flat, and easy-to-scan experience for operational and management users.',
+    stackSummary: 'Web UI · Dashboard Design',
+    technologies: ['Web UI', 'Dashboard Design'],
+    actionLabel: 'View Details',
+    detailBadgeLabel: 'Dashboard / UI-UX',
+    detailHighlight: 'Concept & Design Exploration',
+    attributes: [
+      { label: 'Category', value: 'UI/UX', tone: 'primary' },
+      { label: 'Status', value: 'Concept', tone: 'secondary' },
+      { label: 'Focus', value: 'Flat & Clean', tone: 'primary' },
+      { label: 'Target', value: '2027', tone: 'secondary' },
+    ],
+    primaryTabLabel: 'Concept Overview',
+    secondaryTabLabel: 'Portfolio Notes',
+    architectureTitle: 'Core Design Direction',
+    architectureTag: 'Web UI · Dashboard Design',
+    architectureSpecs: [
+      { label: 'Visual Style', value: 'Flat & Modern', tone: 'default' },
+      { label: 'Layout Density', value: 'Minimal Clutter', tone: 'primary' },
+      { label: 'Current Stage', value: 'Exploration', tone: 'secondary' },
+    ],
+    roadmapTitle: 'Next Steps',
+    roadmapSteps: [
+      '1. Structure navigation and information hierarchy for corporate communication needs.',
+      '2. Prototype primary dashboard screens with flat layouts and clear contrast.',
+      '3. Add screenshots and a live demo link once implementation is complete.',
+    ],
+    scopeTitle: 'Exploration Goal',
+    scopeBody:
+      'Rethink the corporate communication dashboard experience so it feels calm, professional, and clear without unnecessary visual clutter.',
+    noteTitle: 'Publication Status',
+    noteBody:
+      'Screenshots and a live demo link will be added once the project is built.',
+  },
+  {
+    slug: 'google-apps-script-web-dashboard',
+    title: 'Google Apps Script Web Dashboard',
+    category: 'automation',
+    categoryLabel: 'Web Development / Automation',
+    status: 'Planning and learning',
+    summary:
+      'Hands-on exploration of building web dashboards with Google Apps Script, covering development flow, deployment, and debugging.',
+    detailDescription:
+      'Learning and planning project focused on building lightweight web dashboards with Google Apps Script, including development workflows, deployment, HTML/CSS/JS structure, and bug handling.',
+    stackSummary: 'Apps Script · JS · HTML · CSS',
+    technologies: ['Google Apps Script', 'JavaScript', 'HTML', 'CSS'],
+    actionLabel: 'View Details',
+    detailBadgeLabel: 'Web Development / Automation',
+    detailHighlight: 'Planning & Learning',
+    attributes: [
+      { label: 'Platform', value: 'Apps Script', tone: 'primary' },
+      { label: 'Status', value: 'Learning', tone: 'secondary' },
+      { label: 'Languages', value: 'HTML/CSS/JS', tone: 'primary' },
+      { label: 'Focus', value: 'Deployment', tone: 'secondary' },
+    ],
+    primaryTabLabel: 'Stack & Focus',
+    secondaryTabLabel: 'Portfolio Notes',
+    architectureTitle: 'Learning Components',
+    architectureTag: 'Google Apps Script · JS',
+    architectureSpecs: [
+      { label: 'Lightweight Backend', value: 'Apps Script', tone: 'default' },
+      { label: 'Interface', value: 'HTML/CSS/JS', tone: 'primary' },
+      { label: 'Core Workflow', value: 'Debug & Deploy', tone: 'secondary' },
+    ],
+    roadmapTitle: 'Development Plan',
+    roadmapSteps: [
+      '1. Understand end-to-end development and web app deployment in Google Apps Script.',
+      '2. Test reliable data retrieval, display formatting, and bug handling.',
+      '3. Document completed features along with a demo or repository link.',
+    ],
+    scopeTitle: 'Learning Goal',
+    scopeBody:
+      'Build practical skill in creating lightweight web dashboards and simple workflow automations without managing complex external servers.',
+    noteTitle: 'Publication Status',
+    noteBody:
+      'Completed features and a demo or repository link will be added as milestones are finished.',
+  },
+  {
+    slug: 'kinetic-typography-lyric-video',
+    title: 'Kinetic Typography Lyric Video',
+    category: 'creative',
+    categoryLabel: 'Creative Coding / Motion Design',
+    status: 'Concept and implementation planning',
+    summary:
+      '2D lyric video concept featuring kinetic typography, UI animations, camera motion, and lyric synchronization using web technologies.',
+    detailDescription:
+      'Concept planning for a web-based 2D lyric video combining kinetic typography, animated UI elements, smooth camera movement, and audio-synced lyrics.',
+    stackSummary: 'HTML · CSS · JavaScript',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    actionLabel: 'View Details',
+    detailBadgeLabel: 'Creative Coding / Motion Design',
+    detailHighlight: 'Concept & Planning',
+    attributes: [
+      { label: 'Format', value: '2D Web Video', tone: 'primary' },
+      { label: 'Status', value: 'Planning', tone: 'secondary' },
+      { label: 'Tech', value: 'Web Native', tone: 'primary' },
+      { label: 'Focus', value: 'Typography', tone: 'secondary' },
+    ],
+    primaryTabLabel: 'Technical Plan',
+    secondaryTabLabel: 'Portfolio Notes',
+    architectureTitle: 'Visual & Motion Elements',
+    architectureTag: 'HTML · CSS · JavaScript',
+    architectureSpecs: [
+      { label: 'Typography', value: 'Kinetic 2D', tone: 'default' },
+      { label: 'Camera Motion', value: 'Timeline Sync', tone: 'primary' },
+      { label: 'Core Stack', value: 'HTML/CSS/JS', tone: 'secondary' },
+    ],
+    roadmapTitle: 'Implementation Steps',
+    roadmapSteps: [
+      '1. Design text animation patterns, UI transitions, and camera pacing per song section.',
+      '2. Test lyric-to-audio timing synchronization with JavaScript and CSS.',
+      '3. Ensure all published audio uses properly licensed music.',
+    ],
+    scopeTitle: 'Experiment Goal',
+    scopeBody:
+      'Practice animation timing, web-based UI motion, and visual composition through creative coding.',
+    noteTitle: 'Publication Status',
+    noteBody:
+      'Only licensed audio materials will be used when publishing publicly.',
+  },
+  {
+    slug: 'linux-desktop-dev-environment',
+    title: 'Linux Desktop and Development Environment',
+    category: 'linux-lab',
+    categoryLabel: 'Linux / Personal Lab',
+    status: 'Hands-on experimentation',
+    summary:
+      'Hands-on experiments with Linux installation, desktop environments, development tools, Python environments, and application compatibility.',
+    detailDescription:
+      'Personal lab dedicated to installing and configuring Arch Linux, testing desktop environments and window managers, setting up Python environments, and troubleshooting app compatibility.',
+    stackSummary: 'Arch Linux · Hyprland · Python · VSCodium',
+    technologies: [
+      'Arch Linux',
+      'Hyprland',
+      'LXQt',
+      'KDE Plasma',
+      'Python',
+      'VSCodium',
+    ],
+    actionLabel: 'View Details',
+    detailBadgeLabel: 'Linux / Personal Lab',
+    detailHighlight: 'Hands-on Experimentation',
+    attributes: [
+      { label: 'Distro', value: 'Arch Linux', tone: 'primary' },
+      { label: 'Status', value: 'Active Lab', tone: 'secondary' },
+      { label: 'Editor', value: 'VSCodium', tone: 'primary' },
+      { label: 'Environment', value: 'Python', tone: 'secondary' },
+    ],
+    primaryTabLabel: 'Lab Environment',
+    secondaryTabLabel: 'Portfolio Notes',
+    architectureTitle: 'Experiment Components',
+    architectureTag: 'Arch · Hyprland · LXQt · KDE',
+    architectureSpecs: [
+      { label: 'Desktop / WM', value: 'Hyprland/LXQt/KDE', tone: 'default' },
+      { label: 'Dev Stack', value: 'Python + VSCodium', tone: 'primary' },
+      { label: 'Testing', value: 'Compatibility', tone: 'secondary' },
+    ],
+    roadmapTitle: 'Planned Documentation',
+    roadmapSteps: [
+      '1. Document desktop environment and window manager setups tested.',
+      '2. Record practical troubleshooting notes and Python environment setup steps.',
+      '3. Add sanitized screenshots without any personal information.',
+    ],
+    scopeTitle: 'Personal Lab Goal',
+    scopeBody:
+      'Strengthen practical Linux administration, troubleshooting fluency, and lightweight coding environment readiness on modest hardware.',
+    noteTitle: 'Publication Status',
+    noteBody:
+      'Configuration notes, troubleshooting logs, and privacy-safe screenshots will be added progressively.',
+  },
 ];
 
-export const CONTACT_EMAIL = 'personal.suyitno@gmail.com';
-export const CONTACT_PHONE_DISPLAY = '+62 895622737490';
-export const CONTACT_PHONE_HREF = 'tel:+62895622737490';
+export const INTERESTS = [
+  'Linux and open-source software',
+  'Networking and system administration',
+  'Python and web automation',
+  'AI-assisted workflow automation',
+  'Warehouse technology and logistics systems',
+  'UI/UX and dashboard design',
+  'Creative coding and motion graphics',
+  'Football Manager and football tactics',
+  'eFootball Mobile',
+];
+
+export const HARDWARE_AND_LAB = {
+  device: 'Only Slow PC',
+  cpu: 'Intel G6400',
+  ram: '8 GB',
+  storage: '256 GB SSD + 1 TB HDD',
+  graphics: ['I DONT HAVE THIS ITEMS'],
+  note: 'Current reference hardware specifications; update if the device changes.',
+  labFocus: [
+    'Linux desktop configuration',
+    'Python development environment',
+    'Basic troubleshooting',
+    'Application compatibility testing',
+  ],
+};
+
+export const LAB_HIGHLIGHTS = [
+  {
+    label: 'SPX Express Roles',
+    value: '3 Roles',
+    sublabel: 'Operator · Warehouse Admin · Floor Controller',
+    tone: 'primary' as const,
+  },
+  {
+    label: 'Projects & Learning',
+    value: '4 Items',
+    sublabel: 'Concepts, learning & personal lab',
+    tone: 'secondary' as const,
+  },
+  {
+    label: 'Education',
+    value: 'TKJ 2019',
+    sublabel: 'Computer & Network Engineering',
+    tone: 'primary' as const,
+  },
+];
+
+export const CONTACT_INFO = {
+  email: 'personal.suyitno@gmail.com',
+  github: 'https://github.com/yetno',
+  githubHandle: 'github.com/yetno',
+  instagram: 'https://www.instagram.com/suyit_/',
+  instagramHandle: '@suyit_',
+};

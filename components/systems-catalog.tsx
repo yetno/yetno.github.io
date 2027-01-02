@@ -9,10 +9,11 @@ import { SYSTEM_PROJECTS, type SystemCategory } from '@/lib/portfolio-data';
 type FilterValue = 'all' | SystemCategory;
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
-  { value: 'all', label: 'All Systems' },
-  { value: 'dashboards', label: 'Dashboards' },
-  { value: 'automation', label: 'Automation' },
-  { value: 'analytics', label: 'Analytics' },
+  { value: 'all', label: 'All' },
+  { value: 'dashboard', label: 'Dashboard' },
+  { value: 'automation', label: 'Web / Automation' },
+  { value: 'creative', label: 'Creative Coding' },
+  { value: 'linux-lab', label: 'Linux Lab' },
 ];
 
 export function SystemsCatalog() {
@@ -28,19 +29,18 @@ export function SystemsCatalog() {
       {/* Page Header */}
       <section className="flex flex-col gap-gutter-md">
         <h1 className="font-display font-bold text-display-md-mobile md:text-display-md uppercase text-dark-on-surface tracking-widest text-balance">
-          Systems
+          Projects &amp; Learning
         </h1>
         <p className="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
-          Bridging on-ground logistics operations with Google Apps Script
-          dashboards, Python &amp; Playwright automation, and scalable data
-          workflows.
+          Concepts, UI design explorations, learning projects, and personal
+          Linux experiments built to grow digital and technical capability.
         </p>
 
         {/* Interactive Filter Controls */}
         <div
           className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"
           role="group"
-          aria-label="Filter systems by domain"
+          aria-label="Filter projects by category"
         >
           {FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.value;
@@ -63,9 +63,9 @@ export function SystemsCatalog() {
         </div>
       </section>
 
-      {/* Systems Grid */}
+      {/* Projects Grid */}
       <section
-        aria-label="Systems catalog"
+        aria-label="Projects and learning list"
         className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"
       >
         <AnimatePresence mode="popLayout">
@@ -80,12 +80,12 @@ export function SystemsCatalog() {
               className="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-arcade-frame/60 border-t-2 border-t-spidey-red bg-dark-surface-container-low hover:border-dark-primary transition-colors duration-150 ease-out"
             >
               <div className="flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-gutter-sm">
+                <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                   <span className="font-body text-label-sm text-dark-secondary uppercase">
                     {project.categoryLabel}
                   </span>
-                  <span className="font-body text-label-sm text-dark-primary tabular-nums">
-                    {project.badgeText}
+                  <span className="font-body text-label-sm text-dark-primary">
+                    {project.status}
                   </span>
                 </div>
                 <h2 className="font-headline font-bold text-headline-md text-dark-on-surface">

@@ -18,20 +18,20 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Suyitno — SysAdmin Analytic',
+  title: 'Suyitno — Logistics Operations & Floor Control',
   description:
-    'Portfolio of Suyitno, a Bojonegoro-based Logistics Operations Specialist & Data Automation Developer.',
+    'Portfolio of Suyitno (Yitno) — Logistics operations, warehouse administration (WMS), and floor control professional based in Bojonegoro, Indonesia.',
   openGraph: {
-    title: 'Suyitno — SysAdmin Analytic',
+    title: 'Suyitno — Logistics Operations & Floor Control',
     description:
-      'Portfolio of Suyitno, a Bojonegoro-based Logistics Operations Specialist & Data Automation Developer.',
+      'Portfolio of Suyitno (Yitno) — Logistics operations, warehouse administration (WMS), and floor control professional based in Bojonegoro, Indonesia.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Suyitno — SysAdmin Analytic',
+    title: 'Suyitno — Logistics Operations & Floor Control',
     description:
-      'Portfolio of Suyitno, a Bojonegoro-based Logistics Operations Specialist & Data Automation Developer.',
+      'Portfolio of Suyitno (Yitno) — Logistics operations, warehouse administration (WMS), and floor control professional based in Bojonegoro, Indonesia.',
   },
 };
 

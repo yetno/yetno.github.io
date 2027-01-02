@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { SystemsCatalog } from '@/components/systems-catalog';
 
 export const metadata: Metadata = {
-  title: 'Systems — Suyitno',
+  title: 'Projects & Learning — Suyitno',
   description:
-    'Selected Google Apps Script dashboards, Python & Playwright automation scripts, and data workflows.',
+    'Concepts, learning projects, and personal Linux lab experiments by Suyitno (Yitno).',
 };
 
 export default function SystemsPage() {
